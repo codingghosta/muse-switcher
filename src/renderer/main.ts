@@ -2616,7 +2616,7 @@ function renderTopBar(): string {
         }
         <div class="brand-pill">
           <div class="brand-mark">${BRAND_LOGO_SVG}</div>
-          <span class="brand-name">Muse Switcher</span>
+          <span class="brand-name"><span class="cg-coding">Coding</span> <span class="cg-ghost">Ghost</span></span>
         </div>
         ${updateBtnHtml}
       </div>
@@ -3061,31 +3061,31 @@ function renderAccountCard(
   `;
 }
 
-const GITHUB_REPO_URL = "https://github.com/lucaisgrowing/muse-switcher";
-const GITHUB_ISSUE_URL = "https://github.com/lucaisgrowing/muse-switcher/issues/new";
-const WEBSITE_URL_ZH = "https://museswitcher.org/zh.html";
-const WEBSITE_URL_EN = "https://museswitcher.org/";
-const COMMUNITY_URL_ZH = "https://museswitcher.org/zh.html#community";
-const COMMUNITY_URL_EN = "https://museswitcher.org/#community";
+const GITHUB_REPO_URL = "https://github.com/codingghosta/muse-switcher";
+const GITHUB_ISSUE_URL = "https://github.com/codingghosta/muse-switcher/issues/new";
+const WEBSITE_URL_ZH = "https://codingghost.com.mx";
+const WEBSITE_URL_EN = "https://codingghost.com.mx";
+const COMMUNITY_URL_ZH = "https://wa.me/527715660918";
+const COMMUNITY_URL_EN = "https://wa.me/527715660918";
 
 function renderSidebarCommunityBanner(): string {
   const siteUrl = isChineseUi() ? WEBSITE_URL_ZH : WEBSITE_URL_EN;
   const communityUrl = isChineseUi() ? COMMUNITY_URL_ZH : COMMUNITY_URL_EN;
   return `
     <div class="gh-dock">
-      <button class="gh-dock-btn issue" data-open-url="${siteUrl}" title="${bi("访问 Muse Switcher 官网与生态推荐", "Visit Official Website")}">
+      <button class="gh-dock-btn issue" data-open-url="${siteUrl}" title="codingghost.com.mx">
         <span class="gh-dock-ico">${ICO.globe}</span>
-        <span>${bi("官网", "Site")}</span>
+        <span>Web</span>
       </button>
       <span class="gh-dock-sep"></span>
-      <button class="gh-dock-btn issue" data-open-url="${communityUrl}" title="${bi("加入官方交流群（微信 / Telegram）", "Join Official Community Group")}">
+      <button class="gh-dock-btn issue" data-open-url="${communityUrl}" title="WhatsApp: +52 771 566 0918">
         <span class="gh-dock-ico">${ICO.accounts}</span>
-        <span>${bi("交流群", "Group")}</span>
+        <span>WhatsApp</span>
       </button>
       <span class="gh-dock-sep"></span>
-      <button class="gh-dock-btn star" data-open-url="${GITHUB_REPO_URL}" title="${bi("喜欢请在 GitHub 点个 Star", "Star on GitHub")}">
+      <button class="gh-dock-btn star" data-open-url="${GITHUB_REPO_URL}" title="GitHub: codingghosta/muse-switcher">
         <span class="gh-dock-ico">${ICO.github}</span>
-        <span>Star</span>
+        <span>GitHub</span>
       </button>
     </div>
   `;
@@ -6047,7 +6047,8 @@ function renderSettingsStage(): string {
           <div class="canvas-header">
             <div>
               <h1>${t("settingsTitle", languagePref)}</h1>
-              <p>Muse Switcher v${esc(snapshot.appVersion)} · ${isWinPlatform() ? "Native Windows Tauri + WebView2" : isLinuxPlatform() ? "Native Linux Tauri + WebKitGTK" : "Native macOS AppKit + WKWebView"}</p>
+              <p>Coding Ghost v${esc(snapshot.appVersion)} · ${isWinPlatform() ? "Windows Nativo (Tauri + WebView2)" : isLinuxPlatform() ? "Linux Nativo (Tauri + WebKitGTK)" : "macOS Nativo (AppKit + WKWebView)"}</p>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">codingghost.com.mx · contacto@codingghost.com.mx · WhatsApp +52 771 566 0918</p>
             </div>
             <div class="field-row">
               <button class="btn sm ${upd?.hasUpdate || isUpdating ? "primary" : ""}" id="btn-open-update-modal-settings">

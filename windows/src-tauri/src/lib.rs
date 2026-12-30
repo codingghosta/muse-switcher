@@ -112,7 +112,7 @@ pub fn run() {
 
       let mgr_tray = Arc::clone(&mgr);
       let mut tray_builder = TrayIconBuilder::with_id(TRAY_ID)
-        .tooltip("Muse Switcher")
+        .tooltip("Coding Ghost")
         .menu(&tray_menu)
         .on_menu_event(move |app_handle, ev| match ev.id().as_ref() {
           "tray_toggle" => toggle_main_window(app_handle),
@@ -148,7 +148,7 @@ pub fn run() {
       let _ = tray_builder.build(app)?;
 
       let main_window = tauri::window::WindowBuilder::new(app, "main")
-        .title("Muse Switcher")
+        .title("Coding Ghost")
         .inner_size(1360.0, 880.0)
         .min_inner_size(980.0, 640.0)
         .build()?;
@@ -622,7 +622,7 @@ fn acquire_single_instance_or_wake_existing() -> bool {
         let _ = CloseHandle(ev);
       }
     } else {
-      let title = encode_wide_z("Muse Switcher");
+      let title = encode_wide_z("Coding Ghost");
       let hwnd = unsafe { FindWindowW(std::ptr::null(), title.as_ptr()) };
       if !hwnd.is_null() {
         unsafe {

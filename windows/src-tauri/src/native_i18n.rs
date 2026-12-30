@@ -58,7 +58,7 @@ impl NativeLang {
       "Показать / скрыть Muse Switcher",
       "Hiện / Ẩn Muse Switcher",
       "Tampilkan / Sembunyikan Muse Switcher",
-      "Mostrar / Ocultar Muse Switcher",
+      "Mostrar / Ocultar Coding Ghost",
     )
   }
 
@@ -84,7 +84,7 @@ impl NativeLang {
       "Выйти из Muse Switcher",
       "Thoát Muse Switcher",
       "Keluar dari Muse Switcher",
-      "Salir de Muse Switcher",
+      "Salir de Coding Ghost",
     )
   }
 
@@ -148,7 +148,7 @@ impl NativeLang {
         "Тестовое уведомление Muse Switcher",
         "Thông báo thử của Muse Switcher",
         "Notifikasi uji Muse Switcher",
-        "Notificación de prueba de Muse Switcher",
+        "Notificación de prueba de Coding Ghost",
       ),
       self.pick(
         "Windows 系统桌面通知已正常工作，后台任务完成或等待授权时会在这里提醒你。",

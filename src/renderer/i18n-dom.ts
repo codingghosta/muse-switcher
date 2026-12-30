@@ -700,7 +700,12 @@ export function translateZhToId(raw: string): string {
 }
 
 export function translateZhToEs(raw: string): string {
-  return translateZhWithTables(raw, EXACT_PHRASES_ES, REGEX_RULES_ES, localizeEmbeddedUnitsEs, false);
+  const es = translateZhWithTables(raw, EXACT_PHRASES_ES, REGEX_RULES_ES, localizeEmbeddedUnitsEs, false);
+  if (es === raw && /[\u4e00-\u9fff]/.test(raw)) {
+    const enFallback = translateZhToEn(raw);
+    if (enFallback !== raw) return enFallback;
+  }
+  return es;
 }
 
 export { translateZhToTw };

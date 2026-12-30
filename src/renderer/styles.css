@@ -1,27 +1,27 @@
 :root {
-  /* Muse Atelier — Warm Ivory Paper & Cobalt Ink */
-  --chrome-bg: #f9f8f5;
-  --chrome-border: #e7e3db;
-  --sidebar-bg: #f2f0ea;
-  --sidebar-hover: #eae7df;
-  --panel-bg: #ffffff;
-  --panel-subtle: #f7f5f0;
-  --stage-bg: #fbfaf7;
-  --dot-color: rgba(15, 23, 42, 0.065);
-  --card-bg: #ffffff;
-  --card-hover: #fdfcfa;
-  --card-active: #ffffff;
-  --card-active-border: rgba(0, 100, 224, 0.48);
-  --border: #e6e2d8;
-  --border-strong: #d5cfc3;
-  --text-main: #14171f;
-  --text-sub: #4b5565;
-  --text-muted: #848e9f;
-  --primary: #0064e0;
-  --primary-hover: #0051b8;
-  --primary-grad: linear-gradient(135deg, #0059d6 0%, #1a7eff 100%);
-  --primary-soft: rgba(0, 100, 224, 0.095);
-  --primary-soft-border: rgba(0, 100, 224, 0.22);
+  /* Coding Ghost — Negro Ghost (#111214), Rojo Ghost (#FF1E2D), Blanco (#FFFFFF), Gris claro (#F4F4F5) */
+  --chrome-bg: #F4F4F5;
+  --chrome-border: #E4E4E7;
+  --sidebar-bg: #F4F4F5;
+  --sidebar-hover: #E4E4E7;
+  --panel-bg: #FFFFFF;
+  --panel-subtle: #F4F4F5;
+  --stage-bg: #FFFFFF;
+  --dot-color: rgba(17, 18, 20, 0.06);
+  --card-bg: #FFFFFF;
+  --card-hover: #FAFAFA;
+  --card-active: #FFFFFF;
+  --card-active-border: rgba(255, 30, 45, 0.55);
+  --border: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --text-main: #111214;
+  --text-sub: #3F3F46;
+  --text-muted: #71717A;
+  --primary: #FF1E2D;
+  --primary-hover: #E01523;
+  --primary-grad: linear-gradient(135deg, #FF1E2D 0%, #E01523 100%);
+  --primary-soft: rgba(255, 30, 45, 0.09);
+  --primary-soft-border: rgba(255, 30, 45, 0.28);
   --accent: var(--primary);
   --accent-soft: var(--primary-soft);
   --text-2: var(--text-sub);
@@ -30,48 +30,48 @@
   --online-soft: rgba(14, 159, 110, 0.12);
   --warn: #c27803;
   --warn-soft: rgba(194, 120, 3, 0.12);
-  --danger: #d92d4b;
-  --danger-soft: rgba(217, 45, 75, 0.1);
-  --input-bg: #ffffff;
-  --seg-track: #eae7df;
-  --card-shadow: 0 1px 2px rgba(20, 23, 31, 0.04), 0 3px 10px rgba(20, 23, 31, 0.025);
-  --card-shadow-hover: 0 2px 6px rgba(20, 23, 31, 0.06), 0 8px 18px rgba(0, 100, 224, 0.06);
-  --deck-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 0 -1px #eaf2ff, 0 5px 0 -2px rgba(0, 100, 224, 0.16), 0 8px 20px rgba(0, 100, 224, 0.11);
-  --modal-shadow: 0 24px 64px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(15, 23, 42, 0.08);
+  --danger: #FF1E2D;
+  --danger-soft: rgba(255, 30, 45, 0.1);
+  --input-bg: #FFFFFF;
+  --seg-track: #E4E4E7;
+  --card-shadow: 0 1px 2px rgba(17, 18, 20, 0.04), 0 3px 10px rgba(17, 18, 20, 0.025);
+  --card-shadow-hover: 0 2px 6px rgba(17, 18, 20, 0.06), 0 8px 18px rgba(255, 30, 45, 0.08);
+  --deck-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 0 -1px #FFF0F1, 0 5px 0 -2px rgba(255, 30, 45, 0.18), 0 8px 20px rgba(255, 30, 45, 0.12);
+  --modal-shadow: 0 24px 64px rgba(17, 18, 20, 0.22), 0 4px 16px rgba(17, 18, 20, 0.08);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --topbar-h: 44px;
   --subbar-h: 44px;
   --sidebar-w: 284px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  font-family: "Noto Sans", "Segoe UI", Arial, Helvetica, sans-serif;
   font-size: 13.5px;
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
 }
 
 :root[data-theme="dark"] {
-  --chrome-bg: #13151b;
-  --chrome-border: #232733;
-  --sidebar-bg: #161921;
-  --sidebar-hover: #1e222e;
-  --panel-bg: #191d26;
-  --panel-subtle: #141720;
-  --stage-bg: #101218;
+  --chrome-bg: #101116;
+  --chrome-border: #22242C;
+  --sidebar-bg: #101116;
+  --sidebar-hover: #1A1C24;
+  --panel-bg: #16181F;
+  --panel-subtle: #13151B;
+  --stage-bg: #101116;
   --dot-color: rgba(255, 255, 255, 0.045);
-  --card-bg: #1b1f29;
-  --card-hover: #212633;
-  --card-active: #1e2536;
-  --card-active-border: rgba(59, 130, 246, 0.55);
-  --border: #252a38;
-  --border-strong: #333a4d;
-  --text-main: #f2f4f8;
-  --text-sub: #b4bece;
-  --text-muted: #768298;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --primary-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-  --primary-soft: rgba(59, 130, 246, 0.16);
-  --primary-soft-border: rgba(59, 130, 246, 0.34);
+  --card-bg: #16181F;
+  --card-hover: #1D2029;
+  --card-active: #1D1619;
+  --card-active-border: rgba(255, 30, 45, 0.55);
+  --border: #252833;
+  --border-strong: #323644;
+  --text-main: #FFFFFF;
+  --text-sub: #D4D4D8;
+  --text-muted: #A1A1AA;
+  --primary: #FF1E2D;
+  --primary-hover: #FF3B48;
+  --primary-grad: linear-gradient(135deg, #FF1E2D 0%, #E01523 100%);
+  --primary-soft: rgba(255, 30, 45, 0.16);
+  --primary-soft-border: rgba(255, 30, 45, 0.36);
   --accent: var(--primary);
   --accent-soft: var(--primary-soft);
   --text-2: var(--text-sub);
@@ -195,6 +195,14 @@ html, body, #app {
   letter-spacing: -0.02em;
   color: var(--text-main);
   white-space: nowrap;
+}
+
+.cg-coding {
+  color: var(--text-main);
+}
+
+.cg-ghost {
+  color: #FF1E2D;
 }
 
 @media (max-width: 1140px) {
