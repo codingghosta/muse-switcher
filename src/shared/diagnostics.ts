@@ -248,6 +248,11 @@ export function formatDurationCompact(ms: number, locale: ResolvedLang): string 
     if (hours > 0) return `${hours} j${mins > 0 ? ` ${mins} mnt` : ""}`;
     return `${mins} menit`;
   }
+  if (locale === "es-ES") {
+    if (days > 0) return `${days} d${hours > 0 ? ` ${hours} h` : ""}`;
+    if (hours > 0) return `${hours} h${mins > 0 ? ` ${mins} min` : ""}`;
+    return `${mins} min`;
+  }
   if (locale === "zh-CN") {
     if (days > 0) return `${days}天${hours > 0 ? `${hours}小时` : ""}`;
     if (hours > 0) return `${hours}小时${mins > 0 ? `${mins}分` : ""}`;

@@ -16,6 +16,7 @@ macOS 14+ Native (~4 MB · Swift 6 + WebKit) · Windows 10/11 Native (~4.5 MB ·
 
 <p>
   <strong>English</strong> ·
+  <a href="./README.es.md">Español</a> ·
   <a href="./README.zh-CN.md">简体中文</a> ·
   <a href="https://museswitcher.org/">Website</a> ·
   <a href="https://museswitcher.org/guide.html">Docs</a> ·

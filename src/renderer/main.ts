@@ -160,7 +160,7 @@ import {
   type ShareCardRenderResult,
 } from "./group-share-card";
 import { loadLanguagePref, resolveLang, saveLanguagePref, t } from "./i18n";
-import { applyLocaleDomPass, pickLocalizedReleaseNotes, translateZhForLang, translateZhToId, translateZhToKo, translateZhToRu, translateZhToTw, translateZhToVi } from "./i18n-dom";
+import { applyLocaleDomPass, pickLocalizedReleaseNotes, translateZhForLang, translateZhToEs, translateZhToId, translateZhToKo, translateZhToRu, translateZhToTw, translateZhToVi } from "./i18n-dom";
 import { setTaiwanLiveConversion } from "./i18n-dom-zh-tw";
 import { translateZhPromptToTw } from "../shared/zh-tw";
 import { BRAND_LOGO_SVG, ICO } from "./icons";
@@ -390,6 +390,10 @@ function bi(zh: string, en: string): string {
     const id = translateZhToId(zh);
     return id === zh && /[\u4e00-\u9fff]/.test(zh) ? en : id;
   }
+  if (lang === "es-ES") {
+    const es = translateZhToEs(zh);
+    return es === zh && /[\u4e00-\u9fff]/.test(zh) ? en : es;
+  }
   return zh;
 }
 
@@ -413,6 +417,10 @@ function pickLocaleField(zh: string, en: string): string {
   if (lang === "id-ID") {
     const id = translateZhToId(zh);
     if (id !== zh && !/[\u4e00-\u9fff]/.test(id)) return id;
+  }
+  if (lang === "es-ES") {
+    const es = translateZhToEs(zh);
+    if (es !== zh && !/[\u4e00-\u9fff]/.test(es)) return es;
   }
   return en;
 }
@@ -446,6 +454,7 @@ function localizeBuiltinSkillContentForRu(sk: { id: string; content: string }): 
   if (lang === "ru-RU") return translateZhToRu(sk.content);
   if (lang === "vi-VN") return translateZhToVi(sk.content);
   if (lang === "id-ID") return translateZhToId(sk.content);
+  if (lang === "es-ES") return translateZhToEs(sk.content);
   if (lang === "zh-TW") return translateZhPromptToTw(sk.content);
   return sk.content;
 }
@@ -456,6 +465,7 @@ function localizeBuiltinSkillNameForRu(sk: { id: string; name: string }): string
   if (lang === "ru-RU") return translateZhToRu(sk.name);
   if (lang === "vi-VN") return translateZhToVi(sk.name);
   if (lang === "id-ID") return translateZhToId(sk.name);
+  if (lang === "es-ES") return translateZhToEs(sk.name);
   if (lang === "zh-TW") return translateZhToTw(sk.name);
   return sk.name;
 }
@@ -466,6 +476,7 @@ function localizeBuiltinQuickPromptContentForRu(qp: { id: string; content: strin
   if (lang === "ru-RU") return translateZhToRu(qp.content);
   if (lang === "vi-VN") return translateZhToVi(qp.content);
   if (lang === "id-ID") return translateZhToId(qp.content);
+  if (lang === "es-ES") return translateZhToEs(qp.content);
   if (lang === "zh-TW") return translateZhPromptToTw(qp.content);
   return qp.content;
 }
@@ -476,6 +487,7 @@ function localizeBuiltinQuickPromptLabelForRu(qp: { id: string; label: string })
   if (lang === "ru-RU") return translateZhToRu(qp.label);
   if (lang === "vi-VN") return translateZhToVi(qp.label);
   if (lang === "id-ID") return translateZhToId(qp.label);
+  if (lang === "es-ES") return translateZhToEs(qp.label);
   if (lang === "zh-TW") return translateZhToTw(qp.label);
   return qp.label;
 }
@@ -487,7 +499,8 @@ function cycleLanguageMode(): LanguageMode {
   if (cur === "ko-KR") return "ru-RU";
   if (cur === "ru-RU") return "vi-VN";
   if (cur === "vi-VN") return "id-ID";
-  if (cur === "id-ID") return "zh-TW";
+  if (cur === "id-ID") return "es-ES";
+  if (cur === "es-ES") return "zh-TW";
   return "zh-CN";
 }
 
@@ -498,7 +511,8 @@ function langToggleButtonLabel(): string {
   if (cur === "ko-KR") return "RU";
   if (cur === "ru-RU") return "VI";
   if (cur === "vi-VN") return "ID";
-  if (cur === "id-ID") return "繁";
+  if (cur === "id-ID") return "ES";
+  if (cur === "es-ES") return "繁";
   if (cur === "zh-TW") return "简";
   return "中";
 }
@@ -510,7 +524,8 @@ function langToggleButtonTitle(): string {
   if (cur === "ko-KR") return "Переключить на русский";
   if (cur === "ru-RU") return "Chuyển sang Tiếng Việt";
   if (cur === "vi-VN") return "Ganti ke Bahasa Indonesia";
-  if (cur === "id-ID") return "切換為繁體中文（台灣）";
+  if (cur === "id-ID") return "Cambiar a Español";
+  if (cur === "es-ES") return "切換為繁體中文（台灣）";
   return "切换为简体中文";
 }
 
@@ -1478,6 +1493,7 @@ function refreshGroupTelemetryTimers(): void {
   const isRu = uiLocale === "ru-RU";
   const isVi = uiLocale === "vi-VN";
   const isId = uiLocale === "id-ID";
+  const isEs = uiLocale === "es-ES";
   pills.forEach((pill) => {
     const since = Number(pill.dataset.activeSince || 0);
     if (!since) return;
@@ -1499,9 +1515,11 @@ function refreshGroupTelemetryTimers(): void {
               ? `Chậm phản hồi ${elapsedSec}s`
               : isId
                 ? `Terhenti ${elapsedSec}s`
-                : isEn
-                ? `Stalled ${elapsedSec}s`
-                : `疑似假死 ${elapsedSec}s`;
+                : isEs
+                  ? `Detenido ${elapsedSec}s`
+                  : isEn
+                  ? `Stalled ${elapsedSec}s`
+                  : `疑似假死 ${elapsedSec}s`;
       }
     } else {
       pill.classList.remove("stalled");
@@ -1517,9 +1535,11 @@ function refreshGroupTelemetryTimers(): void {
                   ? `Đang gửi ${elapsedSec}s`
                   : isId
                     ? `Mengirim ${elapsedSec}s`
-                    : isEn
-                      ? `Sending ${elapsedSec}s`
-                      : `派发中 ${elapsedSec}s`
+                    : isEs
+                      ? `Enviando ${elapsedSec}s`
+                      : isEn
+                        ? `Sending ${elapsedSec}s`
+                        : `派发中 ${elapsedSec}s`
             : isKo
               ? `작업 중 ${elapsedSec}초`
               : isRu
@@ -1528,9 +1548,11 @@ function refreshGroupTelemetryTimers(): void {
                   ? `Đang chạy ${elapsedSec}s`
                   : isId
                     ? `Memproses ${elapsedSec}s`
-                    : isEn
-                    ? `Working ${elapsedSec}s`
-                  : `干活中 ${elapsedSec}s`;
+                    : isEs
+                      ? `Trabajando ${elapsedSec}s`
+                      : isEn
+                      ? `Working ${elapsedSec}s`
+                    : `干活中 ${elapsedSec}s`;
       }
     }
   });
@@ -4935,7 +4957,7 @@ function formatHourAxisLabel(ms: number): string {
   if (axisLang === "vi-VN") {
     return `${h}g`;
   }
-  if (axisLang === "id-ID") {
+  if (axisLang === "id-ID" || axisLang === "es-ES") {
     return `${String(h).padStart(2, "0")}:00`;
   }
   if (h === 0) return "凌晨0时";
@@ -6222,6 +6244,7 @@ function renderSettingsStage(): string {
                 <option value="ru-RU" ${languagePref === "ru-RU" ? "selected" : ""}>Русский</option>
                 <option value="vi-VN" ${languagePref === "vi-VN" ? "selected" : ""}>Tiếng Việt</option>
                 <option value="id-ID" ${languagePref === "id-ID" ? "selected" : ""}>Bahasa Indonesia</option>
+                <option value="es-ES" ${languagePref === "es-ES" ? "selected" : ""}>Español</option>
               </select>
             </div>
             <div class="toggle-row">
@@ -10286,7 +10309,7 @@ function bindEvents(): void {
       const preset = BUILTIN_SKILL_PRESETS[Number(el.dataset.addPresetSkill)];
       if (!preset) return;
       const lang = resolvedUiLang();
-      const localize = lang === "ru-RU" ? translateZhToRu : lang === "vi-VN" ? translateZhToVi : lang === "id-ID" ? translateZhToId : null;
+      const localize = lang === "ru-RU" ? translateZhToRu : lang === "vi-VN" ? translateZhToVi : lang === "id-ID" ? translateZhToId : lang === "es-ES" ? translateZhToEs : null;
       const toSave = localize
         ? {
             ...preset,

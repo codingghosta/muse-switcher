@@ -28,6 +28,8 @@ import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
+import javax.net.ssl.HttpsURLConnection
+import javax.net.ssl.SSLPeerUnverifiedException
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 
@@ -436,8 +438,15 @@ private class LocalLoopbackProxyRelay(private val upstream: ParsedProxySpec) {
             if (upstream.scheme == "https") {
                 val sslFactory = SSLSocketFactory.getDefault() as SSLSocketFactory
                 val ssl = sslFactory.createSocket(raw, upstream.host, upstream.port, true) as SSLSocket
+                ssl.sslParameters = ssl.sslParameters.apply {
+                    endpointIdentificationAlgorithm = "HTTPS"
+                }
                 ssl.soTimeout = 15_000
                 ssl.startHandshake()
+                if (!HttpsURLConnection.getDefaultHostnameVerifier().verify(upstream.host, ssl.session)) {
+                    runCatching { ssl.close() }
+                    throw SSLPeerUnverifiedException("Hostname verification failed for upstream proxy: ${upstream.host}")
+                }
                 return ssl
             }
             return raw

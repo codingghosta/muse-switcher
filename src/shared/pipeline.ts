@@ -199,6 +199,7 @@ export function formatVideoCooldownRemaining(
     if (locale === "ru-RU") return "Готово";
     if (locale === "vi-VN") return "Sẵn sàng";
     if (locale === "id-ID") return "Siap";
+    if (locale === "es-ES") return "Listo";
     if (locale === "zh-CN") return "已恢复";
     return "Ready";
   }
@@ -220,6 +221,10 @@ export function formatVideoCooldownRemaining(
   if (locale === "id-ID") {
     if (days > 0) return `${days}h ${hours}j`;
     return `${totalHours}j`;
+  }
+  if (locale === "es-ES") {
+    if (days > 0) return `${days}d ${hours}h`;
+    return `${totalHours}h`;
   }
   if (locale === "zh-CN") {
     if (days > 0) return `${days}天${hours > 0 ? `${hours}h` : ""}`;

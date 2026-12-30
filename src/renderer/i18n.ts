@@ -7,7 +7,7 @@ const LANG_STORAGE_KEY = "muse_switcher_language_v1";
 export function loadLanguagePref(): LanguageMode {
   try {
     const raw = localStorage.getItem(LANG_STORAGE_KEY);
-    if (raw === "zh-CN" || raw === "zh-TW" || raw === "en-US" || raw === "ko-KR" || raw === "ru-RU" || raw === "vi-VN" || raw === "id-ID" || raw === "auto") return raw;
+    if (raw === "zh-CN" || raw === "zh-TW" || raw === "en-US" || raw === "ko-KR" || raw === "ru-RU" || raw === "vi-VN" || raw === "id-ID" || raw === "es-ES" || raw === "auto") return raw;
   } catch {
     // ignore
   }
@@ -24,7 +24,7 @@ export function saveLanguagePref(mode: LanguageMode): void {
 
 export function resolveLang(pref?: LanguageMode): ResolvedLang {
   const mode = pref ?? loadLanguagePref();
-  if (mode === "zh-CN" || mode === "zh-TW" || mode === "en-US" || mode === "ko-KR" || mode === "ru-RU" || mode === "vi-VN" || mode === "id-ID") return mode;
+  if (mode === "zh-CN" || mode === "zh-TW" || mode === "en-US" || mode === "ko-KR" || mode === "ru-RU" || mode === "vi-VN" || mode === "id-ID" || mode === "es-ES") return mode;
   const nav = (typeof navigator !== "undefined" ? navigator.language : "zh-CN") || "zh-CN";
   const lower = nav.toLowerCase();
   // Traditional Chinese regions and scripts: zh-TW, zh-HK, zh-MO, zh-Hant(-*)
@@ -34,6 +34,7 @@ export function resolveLang(pref?: LanguageMode): ResolvedLang {
   if (lower.startsWith("ru")) return "ru-RU";
   if (lower.startsWith("vi")) return "vi-VN";
   if (lower.startsWith("id")) return "id-ID";
+  if (lower.startsWith("es")) return "es-ES";
   return "en-US";
 }
 
@@ -534,6 +535,74 @@ const DICT = {
       "Belum ada kapabilitas bersama. Klik '1. Kirim Prompt Audit', tunggu Muse menjawab, lalu klik '2. Impor Balasan Terbaru'.",
     capDelete: "Hapus",
     capSyncedTag: "Tersinkron",
+  },
+  "es-ES": {
+    navAccounts: "Espacio",
+    navGroups: "Chat grupal",
+    navSkills: "Skills y plugins",
+    addAccount: "Añadir cuenta",
+    newGroup: "Nuevo grupo",
+    newSkill: "Nuevo Skill",
+    installPlugin: "Instalar plugin",
+    backWorkspace: "Volver al espacio",
+    pendingApprovalCount: "Pendiente",
+    updating: "Actualizando",
+    updatePrefix: "Actualizar",
+    miniModeTitle: "Ventana mini compañera (⌘M)",
+    miniExpand: "Restaurar ventana completa",
+    tasksTitle: "Panel de tareas programadas",
+    tasksEmpty: "No se detectaron tareas programadas en las cuentas activas. Abre una cuenta con tareas programadas y vuelve a escanear.",
+    tasksRefresh: "Reescanear",
+    tasksOpenAccount: "Abrir",
+    cmdPlaceholder: "Buscar cuentas, comandos o prompts… (Esc para cerrar)",
+    cmdTitle: "Paleta de comandos",
+    cmdEmpty: "No hay cuentas ni comandos coincidentes",
+    cmdSectionAccounts: "Cambiar cuenta",
+    cmdSectionActions: "Acciones rápidas",
+    cmdSectionPrompts: "Prompts rápidos",
+    cmdMiniToggle: "Alternar ventana mini compañera",
+    cmdTasksOpen: "Abrir panel de tareas programadas",
+    cmdBestQuota: "Cambiar a la cuenta con más cuota",
+    cmdHandoff: "Continuar conversación en la mejor cuenta",
+    cmdRelay: "Abrir emparejamiento móvil (Muse Relay)",
+    cmdTheme: "Cambiar tema claro / oscuro",
+    cmdLang: "Cambiar idioma (ZH / TW / EN / KO / RU / VI / ID / ES)",
+    cmdLock: "Bloquear app ahora",
+    cmdZoomIn: "Acercar página de Muse (⌘+)",
+    cmdZoomOut: "Alejar página de Muse (⌘-)",
+    cmdZoomReset: "Restablecer zoom de Muse (⌘0)",
+    settingsTitle: "Preferencias y actualizaciones",
+    settingsLangTitle: "Idioma de la interfaz",
+    settingsLangDesc: "Sigue el idioma del sistema por defecto; cambia al instante entre chino, inglés, coreano, ruso, vietnamita, indonesio y español.",
+    settingsLangAuto: "Auto (Sistema)",
+    settingsThemeTitle: "Tema de apariencia",
+    settingsThemeDesc: "Sigue la apariencia del sistema o fija el modo claro / oscuro.",
+    settingsThemeAuto: "Auto (Sistema)",
+    settingsThemeLight: "Claro",
+    settingsThemeDark: "Oscuro",
+    settingsPinTitle: "Bloqueo con PIN de privacidad",
+    settingsPinDesc: "Configura un PIN de 4–8 dígitos para bloquear tu espacio multicuenta en un clic.",
+    settingsPinSet: "Configurar PIN",
+    settingsPinChange: "Cambiar PIN",
+    settingsPinClear: "Desactivar bloqueo",
+    settingsPinLockNow: "Bloquear ahora",
+    lockHeading: "Muse Switcher bloqueado",
+    lockSub: "Introduce tu PIN de privacidad para continuar",
+    lockPlaceholder: "Introduce el PIN…",
+    lockUnlock: "Desbloquear",
+    lockWrong: "PIN incorrecto, inténtalo de nuevo",
+    groupIsolateMem: "Aislar memoria principal",
+    groupIsolateMemTip: "Añade un aviso de aislamiento de memoria a los mensajes grupales para que los debates no contaminen la memoria principal de cada cuenta",
+    capHubTitle: "Sincronización de Skills y MCP entre cuentas",
+    capHubDesc: "Audita los Skills personalizados y servidores MCP/Connector de la cuenta activa de Muse y sincronízalos por lotes con otras cuentas (nunca lee claves ni tokens).",
+    capStepAudit: "1. Enviar prompt de auditoría",
+    capStepRead: "2. Importar última respuesta",
+    capStepPaste: "Pegar JSON",
+    capBatchSync: "Sincronizar por lotes con cuenta destino",
+    capSyncSelected: "Cuenta destino:",
+    capEmpty: "Aún no hay capacidades compartidas. Haz clic en «1. Enviar prompt de auditoría», espera a Muse y luego haz clic en «2. Importar última respuesta».",
+    capDelete: "Eliminar",
+    capSyncedTag: "Sincronizado",
   },
 } as const;
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { EXACT_PHRASES, applyLocaleDomPass, translateZhToEn, translateZhToKo, translateZhToRu, translateZhToVi, translateZhToId, translateZhForLang } from "../renderer/i18n-dom";
+import { EXACT_PHRASES, applyLocaleDomPass, translateZhToEn, translateZhToKo, translateZhToRu, translateZhToVi, translateZhToId, translateZhToEs, translateZhForLang } from "../renderer/i18n-dom";
 
 test("translateZhToEn translates core Settings, Sidebar, and dynamic quota strings", () => {
   assert.equal(translateZhToEn("软件更新与自动升级"), "Software Updates");
@@ -783,4 +783,63 @@ test("Indonesian translates v1.9.9 and v1.9.10 compact UI, hygiene audit, same-I
       assert.ok(out.includes(tok), `Missing token "${tok}" in "${out}"`);
     }
   }
+});
+
+test("translateZhToEs translates core Settings, Sidebar, and dynamic quota strings", () => {
+  assert.equal(translateZhToEs("软件更新与自动升级"), "Actualizaciones y mejora automática");
+  assert.equal(translateZhToEs("检查更新"), "Buscar actualizaciones");
+  assert.equal(translateZhToEs("剩余 77 天"), "77 d restantes");
+  assert.equal(translateZhToEs("3 账号 · 2 已预热"), "3 cuentas · 2 listas");
+  assert.equal(translateZhToEs("已释放 2 个后台容器内存"), "Memoria liberada de 2 WebView(s) en segundo plano");
+  assert.equal(translateZhToEs("已删除账号「今天$&」"), "Cuenta «今天$&» eliminada");
+  assert.equal(translateZhToEs("周限额重置时间：12月16日"), "Reinicio semanal: 16/12");
+  assert.equal(translateZhForLang("检查更新", "es-ES"), translateZhToEs("检查更新"));
+});
+
+test("Spanish exact phrase catalog covers 100% of core EN keys with zero CJK", async () => {
+  const { EXACT_PHRASES_ES } = await import("../renderer/i18n-dom-es");
+  for (const key of Object.keys(EXACT_PHRASES)) {
+    assert.ok(Object.prototype.hasOwnProperty.call(EXACT_PHRASES_ES, key), `Missing EN key in ES: ${key}`);
+    const val = EXACT_PHRASES_ES[key];
+    assert.ok(val.length > 0, `Empty ES value for key: ${key}`);
+    assert.doesNotMatch(val, /[\u4e00-\u9fff]/, `CJK leaked in ES value for ${key}: ${val}`);
+  }
+});
+
+test("language selection honors explicit Spanish and system locale", async () => {
+  const { loadLanguagePref, resolveLang, saveLanguagePref } = await import("../renderer/i18n");
+  const { pickLocalizedReleaseNotes } = await import("../renderer/i18n-dom");
+  const store = new Map<string, string>();
+  const originalLocalStorage = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  try {
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: {
+        getItem: (k: string) => store.get(k) ?? null,
+        setItem: (k: string, v: string) => { store.set(k, v); },
+        removeItem: (k: string) => { store.delete(k); },
+      },
+    });
+    Object.defineProperty(globalThis, "navigator", { configurable: true, value: { language: "es-ES" } });
+    assert.equal(resolveLang("auto"), "es-ES");
+    Object.defineProperty(globalThis, "navigator", { configurable: true, value: { language: "es-MX" } });
+    assert.equal(resolveLang("auto"), "es-ES");
+    saveLanguagePref("es-ES");
+    assert.equal(loadLanguagePref(), "es-ES");
+    assert.equal(resolveLang(), "es-ES");
+  } finally {
+    if (originalLocalStorage) Object.defineProperty(globalThis, "localStorage", originalLocalStorage);
+    else Reflect.deleteProperty(globalThis, "localStorage");
+    if (originalNavigator) Object.defineProperty(globalThis, "navigator", originalNavigator);
+    else Reflect.deleteProperty(globalThis, "navigator");
+  }
+  assert.equal(
+    pickLocalizedReleaseNotes("## 中文\n中文版本\n## English\nEnglish version\n## Español\nVersión en español", "es-ES"),
+    "Versión en español",
+  );
+  assert.equal(
+    pickLocalizedReleaseNotes("## 中文\n中文版本\n## English\nEnglish version", "es-ES"),
+    "English version",
+  );
 });
